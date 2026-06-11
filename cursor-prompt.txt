@@ -1,0 +1,42 @@
+ROLE :- Act as senior software engineer 
+
+TASK :- Prepare React Application Name react-templateManager-utility. 
+
+DESCRIPTION :-
+
+		template store model  is as follows,
+
+		id : string;
+		templateName : sring;
+		createdBy : String
+		createdDate : date;
+		updatedBy : string;
+		updatedDate : date;
+		template : any;
+
+
+
+		It should contain one dashboard displaying grid with following columns
+
+		Id
+		Template Name
+		Created By
+		Created Date
+		Updated By
+		Updated Date
+		Action
+
+
+
+		Action column should have three buttons View, Update and Delete. 
+
+		On click of View button , view only text field popup should appear with close button
+		On click of Update button, editable text field popup should appear with Ok and cancel button, Ok button to call update template api and close popup, Cancel button onle close popup.
+		On Click of Delete button, Read Only display Text popup will appear showing "Template with <Id> and <templateName> is going to be removed" with Ok and cancel button, Ok button to call delete template api and close popup, Cancel button onle close popup.
+
+		On top right side of grid add button should appear
+		On click of Update button, editable text field popup should appear with Ok and cancel button, Ok button to call add template api and close popup, Cancel button onle close popup.
+
+		Use tanStack package to make application reactive, add loader if processing data with no existing info available and errors if found, use axios to call backend add, update , delete, fetch all , fetchOne api
+		
+			
