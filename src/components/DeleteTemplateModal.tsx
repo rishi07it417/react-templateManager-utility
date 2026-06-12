@@ -18,7 +18,7 @@ export function DeleteTemplateModal({ template, isOpen, onClose }: DeleteTemplat
     }
 
     try {
-      await deleteMutation.mutateAsync(template.id);
+      await deleteMutation.mutateAsync(template.templateStoreId);
       onClose();
     } catch {
       // Error displayed via mutation state
@@ -45,7 +45,7 @@ export function DeleteTemplateModal({ template, isOpen, onClose }: DeleteTemplat
     <Modal title="Delete Template" isOpen={isOpen} onClose={onClose} footer={footer}>
       {template && (
         <p className="delete-message">
-          Template with <strong>{template.id}</strong> and{' '}
+          Template with <strong>{template.templateStoreId}</strong> and{' '}
           <strong>{template.templateName}</strong> is going to be removed
         </p>
       )}

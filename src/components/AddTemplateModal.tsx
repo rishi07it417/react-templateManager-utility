@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useAddTemplate } from '../hooks/useTemplates';
-import { parseTemplateInput } from '../utils/templateUtils';
+import {  stringifyTemplate } from '../utils/templateUtils';
 import { ErrorMessage } from './ErrorMessage';
 import { Modal } from './Modal';
+import type { CreateTemplatePayload } from '../types/template';
 
 interface AddTemplateModalProps {
   isOpen: boolean;
@@ -13,6 +14,7 @@ export function AddTemplateModal({ isOpen, onClose }: AddTemplateModalProps) {
   const addMutation = useAddTemplate();
   const [templateName, setTemplateName] = useState('');
   const [templateValue, setTemplateValue] = useState('');
+  const [file, setFile] = useState<File | null>(null);
 
   useEffect(() => {
     if (!isOpen) {
@@ -26,11 +28,16 @@ export function AddTemplateModal({ isOpen, onClose }: AddTemplateModalProps) {
       return;
     }
 
+    const getAddayload = (): CreateTemplatePayload => {
+          return {
+            templateName: templateName.trim() || 'template-' + new Date().getTime(), // Fallback name if original is missing
+            file: file || new Blob([stringifyTemplate(templateValue)]) as File,
+            user: 'rpomal', // Replace with actual user if needed
+          };
+    }
+
     try {
-      await addMutation.mutateAsync({
-        templateName: templateName.trim(),
-        template: parseTemplateInput(templateValue),
-      });
+      await addMutation.mutateAsync(getAddayload());
       onClose();
     } catch {
       // Error displayed via mutation state
@@ -68,13 +75,12 @@ export function AddTemplateModal({ isOpen, onClose }: AddTemplateModalProps) {
       </div>
       <div className="form-field">
         <label htmlFor="add-template-content">Template</label>
-        <textarea
-          id="add-template-content"
-          className="template-textarea"
-          value={templateValue}
-          onChange={(event) => setTemplateValue(event.target.value)}
-          rows={12}
-          placeholder="Enter template content (JSON or text)"
+       <input
+          type="file"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            setFile(file || null);
+          }}
         />
       </div>
       {addMutation.isError && (

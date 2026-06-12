@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useTemplate, useUpdateTemplate } from '../hooks/useTemplates';
-import { parseTemplateInput, stringifyTemplate } from '../utils/templateUtils';
+import { stringifyTemplate } from '../utils/templateUtils';
 import { ErrorMessage } from './ErrorMessage';
 import { Loader } from './Loader';
 import { Modal } from './Modal';
+import type { UpdateTemplatePayload } from '../types/template';
 
 interface UpdateTemplateModalProps {
   templateId: string | null;
@@ -37,10 +38,18 @@ export function UpdateTemplateModal({ templateId, isOpen, onClose }: UpdateTempl
       return;
     }
 
+  const getUpdatePayload = (): UpdateTemplatePayload => {
+      return {
+        templateName: data?.templateName || 'template-' + new Date().getTime(), // Fallback name if original is missin
+        file: new Blob([stringifyTemplate(templateValue)]) as File,
+        user: 'rpomal', // Replace with actual user if needed
+      };
+    }
+
     try {
       await updateMutation.mutateAsync({
         id: templateId,
-        payload: { template: parseTemplateInput(templateValue) },
+        payload: getUpdatePayload(),
       });
       onClose();
     } catch {

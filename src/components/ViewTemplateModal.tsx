@@ -13,13 +13,13 @@ interface ViewTemplateModalProps {
 
 export function ViewTemplateModal({ templateId, isOpen, onClose }: ViewTemplateModalProps) {
  
-    const { data, isLoading, isError, error, refetch } = useTemplate(templateId);
+
+  const { data, isLoading, isError, error, refetch } = useTemplate(templateId);
 
   useEffect(() => {
     if (!isOpen) {
       return;
-    }
-    if (templateId) {
+    } else if (templateId) {
       refetch();
     }
   }, [isOpen, templateId, refetch]);

@@ -72,7 +72,7 @@ export function TemplateDashboard() {
                       <td>{template.createdBy}</td>
                       <td>{formatDate(template.createdDate)}</td>
                       <td>{template.updatedBy}</td>
-                      <td>{formatDate(template.updatedDate)}</td>
+                      <td>{template.updatedDate != null ? formatDate(template.updatedDate) : ''}</td>
                       <td className="action-cell">
                         <button
                           type="button"

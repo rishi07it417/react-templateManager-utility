@@ -14,8 +14,9 @@ export function useTemplates() {
 export function useTemplate(id: string | null) {
  
   return useQuery({
-    queryKey: ['template'] as const,
+    queryKey: ['template', id] as const,
     queryFn: () => templateApi.fetchOne(id as string),
+    enabled: !!id,
   });
 }
 

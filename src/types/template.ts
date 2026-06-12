@@ -10,9 +10,12 @@ export interface Template {
 
 export interface CreateTemplatePayload {
   templateName: string;
-  template: any;
+  file: File;
+  user : string;
 }
 
 export interface UpdateTemplatePayload {
-  template: any;
+ templateName: string;
+  file: File;
+  user : string;
 }
